@@ -14,7 +14,7 @@
 אם כתוב שהיא "פגומה", בטרמינל:
 
 ```
-xattr -cr "/Applications/Heart Studio.app"
+xattr -dr com.apple.quarantine "/Applications/Heart Studio.app"
 ```
 
 ## Android
