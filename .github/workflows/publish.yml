@@ -13,6 +13,7 @@ jobs:
         run: |
           mkdir out
           cat files/Heart-Studio-mac.dmg.part* > out/Heart-Studio-mac.dmg
+          cat files/Heart-Studio-Windows.exe.part* > out/Heart-Studio-Windows.exe
           cp files/Heart-Studio-Android.apk out/
           cp files/SHA256SUMS out/
           cd out && sha256sum -c SHA256SUMS
@@ -22,4 +23,4 @@ jobs:
         run: |
           gh release delete v1 --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
           gh release create v1 out/* -R "$GITHUB_REPOSITORY" --target main --latest \
-            --title "Heart Studio" --notes "macOS (dmg) + Android (apk). See README for first-run steps."
+            --title "Heart Studio" --notes "Windows (exe) + macOS (dmg) + Android (apk). See README for first-run steps."
