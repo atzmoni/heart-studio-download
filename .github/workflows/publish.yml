@@ -1,0 +1,25 @@
+name: Publish release
+on:
+  push:
+    branches: [upload]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild files
+        run: |
+          mkdir out
+          cat files/Heart-Studio-mac.dmg.part* > out/Heart-Studio-mac.dmg
+          cp files/Heart-Studio-Android.apk out/
+          cp files/SHA256SUMS out/
+          cd out && sha256sum -c SHA256SUMS
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete v1 --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create v1 out/* -R "$GITHUB_REPOSITORY" --target main --latest \
+            --title "Heart Studio" --notes "macOS (dmg) + Android (apk). See README for first-run steps."
